@@ -1,0 +1,83 @@
+@import '@fontsource-variable/nunito';
+* {box-sizing:border-box}
+:root {font-family:'Nunito Variable',sans-serif;color:#103e40;--paper:#fffff7;--lift:0 5px 0 #1b756c25,0 12px 30px #0e777922}
+body {margin:0;overflow:hidden;background:radial-gradient(ellipse at 45% 20%,#adf4dc,transparent 63%),linear-gradient(155deg,#74e1d6,#39bfd2);user-select:none}
+canvas {display:block;width:100%;height:100dvh;touch-action:none;cursor:crosshair}
+header,footer {position:absolute;inset:28px 3.2% auto;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+footer {inset:auto 3.2% 30px;align-items:end}
+header>*,footer>* {pointer-events:auto}
+h1 {display:flex;align-items:center;gap:10px;margin:0;font-size:clamp(26px,2.6vw,42px);font-weight:1000;letter-spacing:-.065em;font-style:italic;line-height:1;text-shadow:0 2px #ffffff66}
+h1 svg {width:1.32em}
+nav,aside,button,#hint,#actions,#tools,label,#course div,#dots,#score {display:flex;align-items:center;justify-content:center;gap:9px}
+nav,#hint,#editor,#toast {position:absolute;left:50%;transform:translateX(-50%)}
+nav,#hint,section,aside button,#editor,dialog,#toast {background:var(--paper);box-shadow:var(--lift);border-radius:24px}
+nav {padding:5px;gap:2px;border-radius:40px}
+button,select,input {font:inherit;color:inherit;border:0}
+button {cursor:pointer;border-radius:40px;padding:0 19px;height:44px;font-weight:900;background:transparent;transition:background .22s,transform .25s cubic-bezier(.2,.85,.3,1)}
+button svg,#hint svg {width:21px;height:21px;display:block}
+button:hover {background:#cdf3e5;transform:translateY(-2px)}
+button:active {transform:scale(.95)}
+button:disabled {opacity:.4;cursor:default}
+button[aria-pressed=true],.primary,#hint,#toast {color:white;background:#103e40}
+.primary:hover {background:#186052}
+aside button,#close,#prev,#next {padding:0;width:46px;height:46px}
+#course {padding:17px 24px;min-width:195px}
+small {display:block;text-transform:uppercase;font-size:12px;letter-spacing:.14em;font-weight:1000;color:#37736a}
+strong {font-size:27px;letter-spacing:-.045em;font-weight:1000;line-height:1.35;display:block}
+#course div {margin-top:6px;justify-content:space-between}
+#prev,#next {width:30px;height:30px;background:#def4e9}
+#dots {gap:6px}
+i {height:8px;width:8px;border-radius:8px;background:#c1dfd6}
+i.active {width:19px;background:#ff6535}
+#hint,#toast {padding:13px 22px;font-weight:800;border-radius:40px;font-size:15px;white-space:nowrap;pointer-events:none}
+#hint {bottom:6px}
+#score {padding:18px 4px;text-align:center;gap:0}
+#score div {min-width:94px;padding:0 18px}
+#score div+div {border-left:2px solid #daeee4}
+#score strong {font-size:34px}
+#editor {bottom:18px;padding:10px;max-width:96%;font-weight:900}
+#tools {gap:4px;margin-bottom:8px}
+#tools button {flex-direction:column;gap:2px;padding:5px 10px;border-radius:14px;font-size:12px;height:58px;min-width:58px}
+#tools b {font-size:22px;line-height:1.1}
+#actions {gap:4px}
+#actions button,label {padding:0 13px;font-size:14px}
+select,input,#actions button:not(.primary) {background:#def4e9;border-radius:16px;padding:8px}
+#toast {bottom:170px;max-width:96%;white-space:normal;text-align:center;width:max-content}
+dialog {padding:32px;border:0;color:inherit;max-width:min(400px,94vw)}
+dialog::backdrop {background:#063b4859;backdrop-filter:blur(5px)}
+#close {position:absolute;right:10px;top:10px}
+h2 {font-size:32px;letter-spacing:-.05em;margin:8px 0}
+p {white-space:pre-line;font-weight:700;line-height:1.55}
+input {width:100%;margin-bottom:14px}
+[hidden] {display:none!important}
+@media(max-width:760px){
+  header {top:14px;inset-inline:14px}
+  aside {gap:5px}
+  aside button {width:36px;height:36px}
+  nav {top:52px;padding:4px}
+  nav button {height:36px}
+  footer {bottom:14px;inset-inline:12px}
+  #hint {bottom:110px;font-size:13px;padding:10px 15px}
+  #score div {min-width:52px;padding:0 10px}
+  small {font-size:10px}
+  #score strong {font-size:26px}
+  #course {padding:10px 14px;min-width:150px}
+  strong {font-size:20px}
+  #tools {flex-wrap:wrap}
+  #tools button {min-width:21%;height:44px;font-size:11px;padding:2px}
+  #actions button,label {padding:0 5px;font-size:12px;gap:2px}
+  #actions button svg {display:none}
+  #editor {width:400px;bottom:8px;padding:6px}
+  #toast {bottom:174px}
+}
+@media(max-height:540px){
+  header {top:6px}
+  h1 {font-size:20px}
+  nav {top:0;transform:translateX(-50%) scale(.8)}
+  footer {bottom:5px}
+  #course,#score {padding:5px 10px;min-width:0}
+  #course div {margin:0}
+  #hint {bottom:0;font-size:12px;padding:6px}
+  strong,#score strong {font-size:17px}
+  #editor {bottom:0;transform:translateX(-50%) scale(.72);transform-origin:bottom}
+}

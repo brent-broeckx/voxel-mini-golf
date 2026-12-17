@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pocket Putt | Voxel Mini Golf</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <canvas aria-label="Golf course. Drag toward the target and release to putt."></canvas>
+  <header>
+    <h1><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#096054" d="M1 33 22 22l24 10v6L24 48 1 39Z"/><path fill="#88df54" d="M1 33 22 22l24 10-22 10Z"/><ellipse cx="21" cy="32" rx="7" ry="3" fill="#09534b"/><path stroke="#133e40" stroke-width="3" d="M21 32V2"/><path fill="#ff602f" d="M22 2v18l22-9Z"/></svg>Pocket Putt</h1>
+    <nav><button id="play" data-i="play">Play</button><button id="build" data-i="build">Build</button></nav>
+    <aside><button id="restart" title="Restart hole" data-i="reset"></button><button id="sound" title="Mute sound" data-i="sound"></button><button id="help" title="How to play" data-i="help"></button></aside>
+  </header>
+  <footer>
+    <section id="course">
+      <small id="number"></small><strong id="name"></strong>
+      <div><button id="prev" title="Previous hole" data-i="left"></button><span id="dots"></span><button id="next" title="Next hole" data-i="right"></button></div>
+    </section>
+    <div id="hint"><span data-i="drag"></span><span id="instruction"></span></div>
+    <section id="score"><div><small>Strokes</small><strong id="strokes">0</strong></div><div><small>Par</small><strong id="par"></strong></div></section>
+  </footer>
+  <div id="editor" hidden>
+    <div id="tools"></div>
+    <div id="actions">
+      <button id="undo" data-i="reset">Undo</button><button id="clear">Clear</button>
+      <label>Par <select id="customPar"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+      <button id="share" data-i="share">Share</button><button id="test" class="primary" data-i="play">Test</button>
+    </div>
+  </div>
+  <div id="toast" role="status" hidden></div>
+  <dialog>
+    <button id="close" title="Close" data-i="close"></button>
+    <small>Pocket Putt</small><h2></h2><p></p>
+    <input readonly hidden aria-label="Share link">
+    <button id="confirm" class="primary"></button>
+  </dialog>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
